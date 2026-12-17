@@ -5,9 +5,11 @@ console.log("Start");
 
 setTimeout(() => {
   console.log("Timeout 1");
+
   Promise.resolve().then(() => {
     console.log("Promise inside Timeout 1");
   });
+
   process.nextTick(() => {
     console.log("Next Tick inside Timeout 1");
   });
@@ -15,9 +17,11 @@ setTimeout(() => {
 
 setTimeout(() => {
   console.log("Timeout 2");
+
   Promise.resolve().then(() => {
     console.log("Promise inside Timeout 2");
   });
+  
   process.nextTick(() => {
     console.log("Next Tick inside Timeout 2");
   });

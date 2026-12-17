@@ -2,12 +2,15 @@
 
 ```javascript
 console.log("Start");
+
 setImmediate(() => {
   console.log("Immediate");
 });
+
 setTimeout(() => {
   console.log("Timeout");
 }, 0);
+
 console.log("End");
 ```
 

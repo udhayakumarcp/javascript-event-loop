@@ -4,15 +4,19 @@
 const fs = require("fs");
 
 console.log("Start");
+
 fs.stat(".", () => {
   console.log("I/O callback");
+
   setImmediate(() => {
     console.log("Immediate");
   });
+
   setTimeout(() => {
     console.log("Timeout");
   }, 0);
 });
+
 console.log("End");
 ```
 

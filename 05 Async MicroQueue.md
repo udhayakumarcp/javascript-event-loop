@@ -2,12 +2,15 @@
 
 ```javascript
 console.log("Start");
+
 setImmediate(() => {
   console.log("Immediate");
 });
+
 Promise.resolve().then(() => {
   console.log("Promise");
 });
+
 console.log("End");
 ```
 

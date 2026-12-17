@@ -61,6 +61,17 @@ Runs one at a time, and the microtask queue is emptied between each one.
 4. Macrotask: the next event loop phase (`setTimeout`, `setImmediate`, I/O)
 5. Back to step 2 after every macrotask
 
+## Event loop phases (Node.js)
+
+Each turn of the loop goes through these phases in order. The next tick and microtask queues are emptied after every callback, so they run between all of them.
+
+1. **Timers:** `setTimeout()` and `setInterval()` callbacks whose time has come
+2. **Pending callbacks:** some system-level callbacks, such as certain TCP errors
+3. **Idle, prepare:** used internally by Node.js
+4. **Poll:** retrieves new I/O events and runs their callbacks
+5. **Check:** `setImmediate()` callbacks
+6. **Close callbacks:** for example `socket.on("close", ...)`
+
 ## Examples
 
 Try to predict each output before you expand it.
@@ -76,6 +87,17 @@ Try to predict each output before you expand it.
 9. [Asynchronous Nested Next Tick](09%20Async%20Nested%20Next%20Tick.md)
 10. [Asynchronous Next Tick inside Promise](10%20Async%20Next%20Tick%20inside%20Promise.md)
 11. [Asynchronous Timeouts with Next Ticks](11%20Async%20Timeout%20and%20Next%20Tick.md)
+12. [Asynchronous Async/Await](12%20Async%20Await.md)
+13. [Asynchronous Promise Executor](13%20Async%20Promise%20Executor.md)
+14. [Asynchronous Blocking the Loop](14%20Async%20Blocking%20Loop.md)
+
+## About this repository
+
+The examples were written with the help of Claude (Anthropic) and reviewed and verified by the repository owner. The outputs were checked by running the code.
+
+## References
+
+- [The Node.js Event Loop, Timers, and process.nextTick()](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
 
 ## License
 

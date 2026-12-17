@@ -2,21 +2,27 @@
 
 ```javascript
 console.log("Start");
+
 setImmediate(() => {
   console.log("Immediate");
 });
+
 Promise.resolve().then(() => {
   console.log("Promise");
 });
+
 process.nextTick(() => {
   console.log("Next Tick 1");
+
   process.nextTick(() => {
     console.log("Next Tick 3 (added inside Next Tick 1)");
   });
 });
+
 process.nextTick(() => {
   console.log("Next Tick 2");
 });
+
 console.log("End");
 ```
 

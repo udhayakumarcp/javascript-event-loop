@@ -2,11 +2,14 @@
 
 ```javascript
 console.log("Start");
+
 setImmediate(() => {
   console.log("Immediate");
 });
+
 Promise.resolve().then(() => {
   console.log("Promise 1");
+  
   Promise.resolve().then(() => {
     console.log("Promise 3 (added while draining)");
   });

@@ -2,9 +2,11 @@
 
 ```javascript
 console.log("Start");
+
 setImmediate(() => {
   console.log("Immediate");
 });
+
 console.log("End");
 ```
 

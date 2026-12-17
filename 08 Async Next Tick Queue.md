@@ -4,15 +4,19 @@ In Node.js, the next tick queue (`process.nextTick()`) has the highest priority 
 
 ```javascript
 console.log("Start");
+
 setImmediate(() => {
   console.log("Immediate");
 });
+
 Promise.resolve().then(() => {
   console.log("Promise");
 });
+
 process.nextTick(() => {
   console.log("Next Tick");
 });
+
 console.log("End");
 ```
 
