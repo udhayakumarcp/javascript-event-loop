@@ -141,6 +141,8 @@ Try to predict each output before you expand it.
 12. [Asynchronous Async/Await](12%20Async%20Await.md)
 13. [Asynchronous Promise Executor](13%20Async%20Promise%20Executor.md)
 14. [Asynchronous Blocking the Loop](14%20Async%20Blocking%20Loop.md)
+15. [Asynchronous Thread Pool](15%20Async%20Thread%20Pool.md)
+16. [Asynchronous Thread Pool Size](16%20Async%20Thread%20Pool%20Size.md)
 
 ## About this repository
 
