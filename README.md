@@ -76,3 +76,7 @@ Try to predict each output before you expand it.
 9. [Asynchronous Nested Next Tick](09%20Async%20Nested%20Next%20Tick.md)
 10. [Asynchronous Next Tick inside Promise](10%20Async%20Next%20Tick%20inside%20Promise.md)
 11. [Asynchronous Timeouts with Next Ticks](11%20Async%20Timeout%20and%20Next%20Tick.md)
+
+## License
+
+[MIT](LICENSE)
