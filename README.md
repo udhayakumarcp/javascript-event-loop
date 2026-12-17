@@ -63,14 +63,65 @@ Runs one at a time, and the microtask queue is emptied between each one.
 
 ## Event loop phases (Node.js)
 
-Each turn of the loop goes through these phases in order. The next tick and microtask queues are emptied after every callback, so they run between all of them.
+The event loop is a loop that Node.js runs for as long as there is work left. Each turn goes through six phases in a fixed order. Each phase has its own queue of macrotask callbacks waiting to run.
 
-1. **Timers:** `setTimeout()` and `setInterval()` callbacks whose time has come
-2. **Pending callbacks:** some system-level callbacks, such as certain TCP errors
-3. **Idle, prepare:** used internally by Node.js
-4. **Poll:** retrieves new I/O events and runs their callbacks
-5. **Check:** `setImmediate()` callbacks
-6. **Close callbacks:** for example `socket.on("close", ...)`
+```
+   ┌──────────────────────────┐
+┌─>│ 1. Timers                │  setTimeout, setInterval
+│  └────────────┬─────────────┘
+│  ┌────────────▼─────────────┐
+│  │ 2. Pending callbacks     │  some system-level errors
+│  └────────────┬─────────────┘
+│  ┌────────────▼─────────────┐
+│  │ 3. Idle, prepare         │  Node.js internals
+│  └────────────┬─────────────┘
+│  ┌────────────▼─────────────┐
+│  │ 4. Poll                  │  I/O callbacks (files, network)
+│  └────────────┬─────────────┘
+│  ┌────────────▼─────────────┐
+│  │ 5. Check                 │  setImmediate
+│  └────────────┬─────────────┘
+│  ┌────────────▼─────────────┐
+│  │ 6. Close callbacks       │  socket.on("close")
+│  └────────────┬─────────────┘
+└───────────────┘  next turn
+```
+
+1. **Timers:** runs `setTimeout()` and `setInterval()` callbacks whose delay has passed. The delay is a minimum, not a guarantee, so a timer can run late if the loop is busy (see example 14).
+2. **Pending callbacks:** runs a few system-level callbacks deferred from the previous turn, such as certain TCP errors. You rarely deal with this phase directly.
+3. **Idle, prepare:** used internally by Node.js.
+4. **Poll:** the most important phase. It retrieves new I/O events and runs their callbacks, for example a finished file read. If nothing is queued and a `setImmediate()` is waiting, it moves on to the check phase. If nothing is waiting at all, it blocks here until new I/O arrives or a timer is due.
+5. **Check:** runs `setImmediate()` callbacks. This phase comes right after poll.
+6. **Close callbacks:** runs cleanup callbacks, for example `socket.on("close", ...)`.
+
+A quick way to remember the order: **Timers, then I/O, then Immediate, then Close**.
+
+### How the phases relate to the other queues
+
+The phases only hold macrotasks. The next tick queue and the microtask queue are not phases. After every single callback, in any phase, Node empties the next tick queue first and then the microtask queue, before it runs the next callback.
+
+```
+Synchronous code finishes
+  -> empty next tick queue -> empty microtask queue
+  -> Timers phase
+       run one timer callback  -> empty next tick -> empty microtasks
+       run next timer callback -> empty next tick -> empty microtasks
+  -> Poll phase                (same pattern after each callback)
+  -> Check phase               (same pattern after each callback)
+  -> Close callbacks
+  -> next turn
+```
+
+Examples 7 and 11 show this: each timeout is followed by a full drain of both queues before the next timeout starts.
+
+### Priority, highest first
+
+1. Synchronous code
+2. `process.nextTick()` queue
+3. Microtask queue (promises, `queueMicrotask`, code after `await`)
+4. Macrotask phases, in the fixed order above
+
+The phase order is a rotation, not a strict ranking. After the close phase the loop goes back to timers. A timer that becomes ready while the loop is in the check phase waits for the next turn, and a timer only runs when its delay has passed. This is why example 3 can print in either order, and why example 4 always prints `Immediate` first: inside an I/O callback the loop is in the poll phase, the check phase comes next, and the timers phase only comes round on the following turn.
 
 ## Examples
 
