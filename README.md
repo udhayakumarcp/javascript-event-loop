@@ -11,8 +11,8 @@ node example.js
 ```
 
 - The examples use Node-only APIs (`process.nextTick`, `setImmediate`), so they won't run in a browser as written.
-- The outputs were checked on Node.js 24. The behavior described in examples 7 and 11, where queues are emptied after every macrotask, applies to Node.js 11 and later.
-- Example 3 can print its two lines in either order, which is the point of that example.
+- The outputs were checked on Node.js 24. The behavior described in examples [7](07%20Async%20Timeout%20and%20Promise.md) and [11](11%20Async%20Timeout%20and%20Next%20Tick.md), where queues are emptied after every macrotask, applies to Node.js 11 and later.
+- [Example 3](03%20Async%20Immediate%20and%20Timeout.md) can print its two lines in either order, which is the point of that example.
 
 ## What goes where: Sync, Microtask and Macrotask
 
@@ -87,7 +87,7 @@ The event loop is a loop that Node.js runs for as long as there is work left. Ea
 └───────────────┘  next turn
 ```
 
-1. **Timers:** runs `setTimeout()` and `setInterval()` callbacks whose delay has passed. The delay is a minimum, not a guarantee, so a timer can run late if the loop is busy (see example 14).
+1. **Timers:** runs `setTimeout()` and `setInterval()` callbacks whose delay has passed. The delay is a minimum, not a guarantee, so a timer can run late if the loop is busy (see [example 14](14%20Async%20Blocking%20Loop.md)).
 2. **Pending callbacks:** runs a few system-level callbacks deferred from the previous turn, such as certain TCP errors. You rarely deal with this phase directly.
 3. **Idle, prepare:** used internally by Node.js.
 4. **Poll:** the most important phase. It retrieves new I/O events and runs their callbacks, for example a finished file read. If nothing is queued and a `setImmediate()` is waiting, it moves on to the check phase. If nothing is waiting at all, it blocks here until new I/O arrives or a timer is due.
@@ -112,7 +112,7 @@ Synchronous code finishes
   -> next turn
 ```
 
-Examples 7 and 11 show this: each timeout is followed by a full drain of both queues before the next timeout starts.
+Examples [7](07%20Async%20Timeout%20and%20Promise.md) and [11](11%20Async%20Timeout%20and%20Next%20Tick.md) show this: each timeout is followed by a full drain of both queues before the next timeout starts.
 
 ### Priority, highest first
 
@@ -121,7 +121,7 @@ Examples 7 and 11 show this: each timeout is followed by a full drain of both qu
 3. Microtask queue (promises, `queueMicrotask`, code after `await`)
 4. Macrotask phases, in the fixed order above
 
-The phase order is a rotation, not a strict ranking. After the close phase the loop goes back to timers. A timer that becomes ready while the loop is in the check phase waits for the next turn, and a timer only runs when its delay has passed. This is why example 3 can print in either order, and why example 4 always prints `Immediate` first: inside an I/O callback the loop is in the poll phase, the check phase comes next, and the timers phase only comes round on the following turn.
+The phase order is a rotation, not a strict ranking. After the close phase the loop goes back to timers. A timer that becomes ready while the loop is in the check phase waits for the next turn, and a timer only runs when its delay has passed. This is why [example 3](03%20Async%20Immediate%20and%20Timeout.md) can print in either order, and why [example 4](04%20Async%20Immediate%20and%20Timeout%20in%20IO.md) always prints `Immediate` first: inside an I/O callback the loop is in the poll phase, the check phase comes next, and the timers phase only comes round on the following turn.
 
 ## Examples
 
@@ -143,6 +143,7 @@ Try to predict each output before you expand it.
 14. [Asynchronous Blocking the Loop](14%20Async%20Blocking%20Loop.md)
 15. [Asynchronous Thread Pool](15%20Async%20Thread%20Pool.md)
 16. [Asynchronous Thread Pool Size](16%20Async%20Thread%20Pool%20Size.md)
+17. [Asynchronous Timer Delays](17%20Async%20Timer%20Delays.md)
 
 ## About this repository
 
