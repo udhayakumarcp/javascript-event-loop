@@ -15,12 +15,12 @@ process.nextTick(() => {
   console.log("Next Tick 1");
 
   process.nextTick(() => {
-    console.log("Next Tick 3 (added inside Next Tick 1)");
+    console.log("Next Tick 2 (added inside Next Tick 1)");
   });
 });
 
 process.nextTick(() => {
-  console.log("Next Tick 2");
+  console.log("Next Tick 3");
 });
 
 console.log("End");
@@ -33,8 +33,8 @@ console.log("End");
 Start
 End
 Next Tick 1
-Next Tick 2
-Next Tick 3 (added inside Next Tick 1)
+Next Tick 3
+Next Tick 2 (added inside Next Tick 1)
 Promise
 Immediate
 ```
